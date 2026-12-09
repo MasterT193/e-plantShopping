@@ -33,6 +33,8 @@ const CartItem = ({ onContinueShopping }) => {
         name: item.name,
         quantity: item.quantity - 1
       }));
+    } else {
+      dispatch(removeItem(item.name));
     }
   };
 
@@ -45,6 +47,10 @@ const CartItem = ({ onContinueShopping }) => {
     return (
       parseFloat(item.cost.replace('$', '')) * item.quantity
     ).toFixed(2);
+  };
+
+  const handleCheckoutShopping = (e) => {
+    alert('Functionality to be added for future reference');
   };
 
   return (
@@ -72,7 +78,7 @@ const CartItem = ({ onContinueShopping }) => {
       <div className="continue_shopping_btn">
         <button className="get-started-button" onClick={(e) => handleContinueShopping(e)}>Continue Shopping</button>
         <br />
-        <button className="get-started-button1">Checkout</button>
+        <button className="get-started-button1" onClick={handleCheckoutShopping}>Checkout</button>
       </div>
     </div>
   );
