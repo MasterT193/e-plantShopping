@@ -8,18 +8,10 @@ export const CartSlice = createSlice({
   },
   reducers: {
     addItem: (state, action) => {
-      const existingItem = state.items.find(
-        (item) => item.name === action.payload.name
-      );
-
-      if (existingItem) {
-        existingItem.quantity += 1;
-      } else {
-        state.items.push({
-          ...action.payload,
-          quantity: 1,
-        });
-      }
+      state.items.push({
+        ...action.payload,
+        quantity: 1,
+      });
     },
 
     removeItem: (state, action) => {
@@ -29,12 +21,14 @@ export const CartSlice = createSlice({
     },
 
     updateQuantity: (state, action) => {
+      const { name, quantity } = action.payload;
+
       const item = state.items.find(
-        (item) => item.name === action.payload.name
+        (item) => item.name === name
       );
 
       if (item) {
-        item.quantity = action.payload.quantity;
+        item.quantity = quantity;
       }
     },
   },
